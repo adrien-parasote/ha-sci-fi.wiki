@@ -1,7 +1,7 @@
 # 🛸 HA SCI-FI - Release plan 🛸
 
 - [x] `Rocket Transported To Launchpad` - initial version
-- [ ] `Liftoff` - adding radiator card 🌡️
+- [ ] `Liftoff` - adding climate card 🌡️
 - [ ] `Vehicle Goes Supersonic` - adding stove card 🪵🔥
 - [ ] `Payload Separation` - adding media card 🍿
 - [ ] `Orbital Checkouts` - adding technical screen board card 🛠️
