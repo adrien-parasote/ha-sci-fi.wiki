@@ -10,10 +10,10 @@
 - [x] `Payload Deployment` - `0.8` - adding electrical plug 🔌
 - [x] `Orbital Checkouts` - `0.9` - adding vacuum card 🖲
 - [x] `MECO` - `1.0` - **Full rewrite** (Lit 3 · TypeScript 5 · zero CDN · 137 tests · TDD · HACS-ready) 🛸
+- [x] `Planet Orbit Exit` - `1.1` - adding TV card 📺
 
 ## 🛸 Next
 
-- [ ] `Planet Orbit Exit` - `1.1` - adding TV card 📺
 - [ ] `Hydroponics Activation` - `1.2` - adding tactical irrigation & soil moisture card 🌱💧
 - [ ] `Warp Core Stabilization` - `1.3` - adding reactor core energy flow card ⚡⚛️
 - [ ] `Life Support Calibration` - `1.4` - adding life support ventilation & air quality card 💨🌀
