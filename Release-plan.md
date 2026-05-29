@@ -17,3 +17,7 @@
 - [ ] `Crew Checking` - `1.2` - adding CCTV card 📸
 - [ ] `Rocket Checking` - `1.3` - adding technical screen board card ⚙️
 - [ ] `Ready To Explore` - `2.0` - adding basic rooms card 𓉩
+- [ ] `Warp Core Stabilization` - `2.1` - adding reactor core energy flow card ⚡⚛️
+- [ ] `Life Support Calibration` - `2.2` - adding life support ventilation & air quality card 💨🌀
+- [ ] `Hydroponics Activation` - `2.3` - adding tactical irrigation & soil moisture card 🌱💧
+- [ ] `Sub-Space Transmissions` - `3.0` - adding interstellar sound & tactical media player card 📡🎵
