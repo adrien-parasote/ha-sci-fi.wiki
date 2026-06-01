@@ -15,8 +15,9 @@
 
 ## 🛸 Next
 
-- [ ] `Warp Core Stabilization` - `1.3` - adding reactor core energy flow card ⚡⚛️
-- [ ] `Life Support Calibration` - `1.4` - adding life support ventilation & air quality card 💨🌀
-- [ ] `Sub-Space Transmissions` - `1.5` - adding interstellar sound & tactical media player card 📡🎵
-- [ ] `Crew Checking` - `1.6` - adding CCTV card 📸
-- [ ] `Ready To Explore` - `1.7` - adding basic rooms card 𓉩
+- [ ] `Bridge Overview` - `1.3` - adding home dashboard card (presence, alerts, appliances & automations) 🛸🎛️
+- [ ] `Warp Core Stabilization` - `1.4` - adding reactor core energy flow card ⚡⚛️
+- [ ] `Life Support Calibration` - `1.5` - adding life support ventilation & air quality card 💨🌀
+- [ ] `Sub-Space Transmissions` - `1.6` - adding interstellar sound & tactical media player card 📡🎵
+- [ ] `Crew Checking` - `1.7` - adding CCTV card 📸
+- [ ] `Ready To Explore` - `1.8` - adding basic rooms card 𓉩
