@@ -13,6 +13,7 @@
 - [x] `Planet Orbit Exit` - `1.1` - adding TV card 📺
 - [x] `Hydroponics Activation` - `1.2` - adding tactical irrigation & soil moisture card 🌱💧
 - [x] `Bridge Overview` - `1.3` - adding home dashboard card (presence, alerts, appliances & automations) 🛸🎛️
+  - [x] `1.3.1` — patch: card picker UI fix (customElements scoped registry) + version banner injection
 
 ## 🛸 Next
 
