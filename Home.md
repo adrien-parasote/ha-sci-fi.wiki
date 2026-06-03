@@ -1,10 +1,10 @@
-# 🛸 HA SCI-FI : La Collection de Cartes 🛸
+# 🛸 HA SCI-FI: The Cards Collection 🛸
 
-Bienvenue sur la documentation officielle du projet **HA SCI-FI**.
+Welcome to the official documentation of the **HA SCI-FI** project.
 
-Il ne s'agit pas d'un tableau de bord monolithique, mais d'une **collection de cartes Lovelace personnalisées et indépendantes** pour construire votre propre interface au look "sci-fi" minimaliste dans Home Assistant. L'objectif : créer un point d'entrée unique sur smartphone pour contrôler toute la maison.
+This is not a monolithic dashboard, but a **collection of custom and independent Lovelace cards** to build your own minimalist "sci-fi" interface in Home Assistant. The goal: a single phone entry point to control your entire home.
 
-Vous êtes libre de piocher uniquement la carte Météo, la carte Bridge ou la carte Hexa-Tiles selon vos besoins, et de les assembler comme bon vous semble !
+You are free to pick only the Weather card, the Bridge card, or the Hexa-Tiles card according to your needs, and assemble them however you like!
 
 <img src="https://raw.githubusercontent.com/adrien-parasote/ha-sci-fi/main/screenshot/bridge_1.jpeg" width="300"> <img src="https://raw.githubusercontent.com/adrien-parasote/ha-sci-fi/main/screenshot/hexa.jpeg" width="300">
 
@@ -12,26 +12,26 @@ Vous êtes libre de piocher uniquement la carte Météo, la carte Bridge ou la c
 
 ## 🛠️ Installation
 
-### Avec HACS (Recommandé)
+### With HACS (Recommended)
 
-1. Installez [HACS](https://hacs.xyz) si vous ne l'avez pas déjà.
-2. Ouvrez HACS dans Home Assistant.
-3. Cliquez sur le menu à 3 points → **Dépôts personnalisés (Custom repositories)**.
-4. Ajoutez `https://github.com/adrien-parasote/ha-sci-fi`, choisissez la catégorie **Dashboard** (ou Lovelace), et cliquez sur **Ajouter**.
-5. Cherchez `ha-sci-fi` dans les dépôts disponibles et cliquez sur **Télécharger**.
-6. Cliquez sur **Recharger** si Home Assistant vous le demande.
+1. Install [HACS](https://hacs.xyz) if you don't have it already.
+2. Open HACS in Home Assistant.
+3. Click the 3-dot menu → **Custom repositories**.
+4. Add `https://github.com/adrien-parasote/ha-sci-fi`, select the **Dashboard** (or Lovelace) category, and click **Add**.
+5. Find `ha-sci-fi` in the available repositories and click **Download**.
+6. Click **Reload** if Home Assistant prompts you to do so.
 
-### Sans HACS (Manuel)
+### Without HACS (Manual)
 
-1. Téléchargez la dernière version compilée : [dist/sci-fi.min.js](https://raw.githubusercontent.com/adrien-parasote/ha-sci-fi/refs/heads/main/dist/sci-fi.min.js)
-2. Copiez le fichier dans le dossier de votre Home Assistant : `<config>/www/ha-sci-fi/`
-3. Dans votre tableau de bord HA : icône en haut à droite → **Modifier le tableau de bord** → **Gérer les ressources**
-4. **Ajouter une ressource** → `/local/ha-sci-fi/sci-fi.min.js?v=1.0` → Type : **Module JavaScript**
-5. Rechargez la page web.
-6. Après chaque mise à jour future, pensez à incrémenter le numéro `?v=` pour vider le cache du navigateur.
+1. Download the latest compiled version: [dist/sci-fi.min.js](https://raw.githubusercontent.com/adrien-parasote/ha-sci-fi/refs/heads/main/dist/sci-fi.min.js)
+2. Copy the file into your Home Assistant folder: `<config>/www/ha-sci-fi/`
+3. In your HA dashboard: top right icon → **Edit dashboard** → **Manage resources**
+4. **Add resource** → `/local/ha-sci-fi/sci-fi.min.js?v=1.0` → Type: **JavaScript Module**
+5. Reload the webpage.
+6. After any future update, remember to increment the `?v=` number to clear the browser cache.
 
 ---
 
-## 📖 Utilisation des cartes
+## 📖 Using the cards
 
-Consultez le menu de droite pour voir la documentation détaillée de chaque carte disponible dans la collection (Bridge, Météo, Lumières, Prises, etc.).
+Check the right sidebar menu to see detailed documentation for each available card in the collection (Bridge, Weather, Lights, Plugs, etc.).
