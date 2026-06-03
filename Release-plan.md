@@ -15,6 +15,7 @@
 - [x] `Bridge Overview` - `1.3` - adding home dashboard card (presence, alerts, appliances & automations) 🛸🎛️
   - [x] `1.3.1` — patch: card picker UI fix (customElements scoped registry) + version banner injection
   - [x] `1.3.2` — patch: card picker UI fix (root cause fix)
+  - [x] `1.3.3` — patch: vacuum dropdown + release manager skill
 
 ## 🛸 Next
 
