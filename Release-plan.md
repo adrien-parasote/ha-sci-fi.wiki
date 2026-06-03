@@ -16,6 +16,7 @@
   - [x] `1.3.1` — patch: card picker UI fix (customElements scoped registry) + version banner injection
   - [x] `1.3.2` — patch: card picker UI fix (root cause fix)
   - [x] `1.3.3` — patch: vacuum dropdown + release manager skill
+  - [x] `1.3.4` — patch: ESLint 10 migration, dependabot bumps, and security fix
 
 ## 🛸 Next
 
