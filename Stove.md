@@ -17,8 +17,8 @@
 - Sensor display: state, pressure, time to service, temperatures, power, fan speed
 - Actions: HVAC mode, target temperature, eco mode (switch, or climate preset when no switch is configured)
 - Optional power level and fan speed wheels
-- Diagnostics: door open, alert and error lines, with a badge on the illustration
-- Collapsible "Wear" section with the stove usage counters
+- Diagnostics: door open, alert and error lines under the status
+- "Wear" view (opened from an icon in the header) with the stove usage counters
 
 ---
 
@@ -125,11 +125,11 @@ storage_counter_threshold: 0.07
 
 ## Diagnostics
 
-With `sensor_door`, `sensor_alert` and `sensor_error`, the card shows a line under the status when the door is open, an alert is active or an error is reported. Nothing is shown when everything is fine. When something is shown, a badge also appears on the stove illustration, with the most severe diagnostic: error, then alert, then door.
+With `sensor_door`, `sensor_alert` and `sensor_error`, the card shows a line under the status when the door is open, an alert is active or an error is reported. Nothing is shown when everything is fine. If the door is open and the alert is `door_open` too, a single line is shown.
 
 ## Wear
 
-As soon as one of the wear counters (`sensor_heating_time`, `sensor_fuel_used`, `sensor_igniter_starts`, `sensor_misfires`, `sensor_overheatings`) is configured, a collapsible **Wear** section lists them below the controls. It is collapsed by default. A counter whose entity is missing or unavailable shows `—`.
+As soon as one of the wear counters (`sensor_heating_time`, `sensor_fuel_used`, `sensor_igniter_starts`, `sensor_misfires`, `sensor_overheatings`) is configured, a small wrench icon appears at the right of the card name. Tap it to open the **Wear** view, which replaces the card body and lists the counters; tap again to go back. It is closed by default. Numeric values are rounded to one decimal (for example `104.5 h`). A counter whose entity is missing or unavailable shows `—`.
 
 ---
 
