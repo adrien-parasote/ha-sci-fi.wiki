@@ -15,6 +15,12 @@
 - Season icon if `sensor.season` (meteorological) is available
 - Fully customizable state icons, state colors, mode icons, and mode colors
 
+### Floor and area selection
+
+The card opens on the first floor holding a (non-excluded) radiator and, inside it, on the first area holding one. Your own selection is kept across refreshes.
+
+If no floor holds a radiator (radiators in areas with no floor, or in no area), the card falls back to the **first floor** (lowest level) and its **first area** from the registry. This always applies and needs no option. It does not look for your radiators, so you may see a floor title and an empty area. For the normal display, assign the radiators' areas to a floor in Home Assistant. With no floor at all, the body stays empty.
+
 ---
 
 ## Screenshots
@@ -91,7 +97,7 @@ mode_colors:
 
 | Name | Type | Description | Default |
 |---|---|---|---|
-| `display` | Boolean | Show the season header bar | `true` |
+| `display` | Boolean | Show the season toggle in the header | `false` if `header` is omitted from YAML (the UI editor sets `true`) |
 | `message_winter_state` | String | Text displayed in heating season | |
 | `icon_winter_state` | String | Icon in heating season | `mdi:thermometer-chevron-up` |
 | `message_summer_state` | String | Text displayed in summer | |

@@ -7,9 +7,19 @@
 ## Features
 
 - Plug on/off toggle with animated icon
-- Power sensor chart (last 24h activity) via bundled Chart.js
+- Power sensor chart (last 24h activity) via bundled Chart.js, with clear loading, empty and error states (see below)
 - Linked sensors display with actions
 - Multi-plug footer navigator (switch between plugs)
+
+### Power chart states
+
+The chart is fetched once per plug, then reused when you switch back to that plug (no automatic refresh).
+
+| State | What you see |
+|---|---|
+| Loading | "Loading history…" while the history is fetched |
+| Empty | "No power data to display" when the sensor has no usable readings |
+| Error | "Power history unavailable" with a **Retry** button, shown on a failure or when HA takes longer than 2 seconds to answer; Retry re-fetches without reloading the page |
 
 ---
 

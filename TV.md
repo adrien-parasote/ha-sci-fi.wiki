@@ -32,6 +32,12 @@
 
 ---
 
+## Volume dial
+
+Drag (or tap) on the ring to set the volume. The arc starts at the bottom-left and sweeps clockwise to the bottom-right, matching the pointer position. Only the ring reacts: taps on the central readout or outside the dial are ignored. The dial is inactive while the TV is `off` or `unavailable`. Volume updates are sent at most every 80 ms during a drag.
+
+---
+
 ## Configuration
 
 > [!TIP]
@@ -91,7 +97,11 @@ custom_actions:
 
 ### Options — `custom_actions` (per entry)
 
-Each key can be one of the following buttons: `up`, `down`, `left`, `right`, `confirm`, `back`, `home`, `menu`, `power`, `info`, `enter`, `volume_mute`.
+Each key can be one of the following buttons: `up`, `down`, `left`, `right`, `confirm`, `back`, `home`, `menu`, `power` (header power button), `volume_mute` (mute button under the dial).
+
+`enter` is accepted as an older spelling of `confirm`. The `info` key is no longer supported (there is no info button); it is ignored if still present in your YAML.
+
+Without a `custom_actions` entry, D-pad buttons send the matching command (`Up`, `Down`, `Left`, `Right`, `Confirm`, `Back`, `Home`, `Menu`) through `remote_entity`, and the mute button toggles `media_player.volume_mute` on `volume_entity` (or `entity`).
 
 Values must conform to standard Lovelace action configurations:
 

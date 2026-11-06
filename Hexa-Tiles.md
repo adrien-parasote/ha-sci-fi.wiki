@@ -8,12 +8,13 @@ Each tile shows an entity state, an aggregated kind state (e.g. "any light on?")
 
 ## Features
 
-- Person presence tiles (photo + location zone from HA zones)
+- Header with the connected user's photo, zone badge, name and a welcome message
 - Weather tile (condition icon + temperature + optional alert banner)
 - Custom tiles:
   - **standalone** → tracks a single entity
   - **kind** → aggregates entities of a given domain type
 - Visibility filter per person
+- Tiles fill the card width (2 columns on mobile, more on wide cards) and the grid is padded with empty hexagons to fill the screen height
 
 > [!NOTE]
 > Requires the default HA `sun.sun` entity for weather tile rendering (day/night phase).
@@ -54,10 +55,10 @@ weather:
   weather_entity: weather.home
   weather_alert_entity: sensor.weather_alert
   link: weather
-  state_green: "ok"
-  state_yellow: "low"
-  state_orange: "medium"
-  state_red: "high"
+  state_green: "vert"
+  state_yellow: "jaune"
+  state_orange: "orange"
+  state_red: "rouge"
 tiles:
   - entity: light.living_room
     standalone: true
@@ -81,7 +82,7 @@ tiles:
 | Name | Type | Required | Description | Default |
 |---|---|---|---|---|
 | `type` | String | ✅ | `custom:sci-fi-hexa-tiles` | |
-| `header_message` | String | | Text displayed at the top | `''` |
+| `header_message` | String | | Welcome text displayed in the header | `Hey, Welcome Back!` |
 | `weather` | Object | | Weather tile config | |
 | `tiles` | List\<Object\> | | Custom tile definitions | `[]` |
 
@@ -93,13 +94,15 @@ tiles:
 | `weather_entity` | String | ✅ if activate | HA weather entity | |
 | `weather_alert_entity` | String | | Alert sensor entity ID | |
 | `link` | String | | Navigation path on click (e.g. `weather`) | |
-| `state_green` | String | | Entity state value mapping to green (no alert) | |
-| `state_yellow` | String | | Entity state value mapping to yellow | |
-| `state_orange` | String | | Entity state value mapping to orange | |
-| `state_red` | String | | Entity state value mapping to red | |
+| `state_green` | String | | Entity state value mapping to green (no alert) | `vert` |
+| `state_yellow` | String | | Entity state value mapping to yellow | `jaune` |
+| `state_orange` | String | | Entity state value mapping to orange | `orange` |
+| `state_red` | String | | Entity state value mapping to red | `rouge` |
 
 > [!NOTE]
-> `state_green/yellow/orange/red` must match the exact state strings returned by your alert sensor entity.
+> `state_green/yellow/orange/red` must match the state strings returned by your alert sensor entity (case-insensitive). Defaults match Météo-France vigilance. An unrecognised state is treated as green.
+
+When the level is not green, the weather tile border takes the alert colour and a banner names the active phenomena (read from the sensor's attributes whose value is yellow/orange/red; falls back to the sensor state). Green shows no banner.
 
 ### Options — `tiles[]`
 
@@ -107,15 +110,13 @@ tiles:
 |---|---|---|---|
 | `entity` | String | | Entity ID (for `standalone` tiles) |
 | `entity_kind` | String | | Domain type for aggregated tiles (e.g. `light`, `climate`, `vacuum`) |
-| `standalone` | Boolean | | `true` = single entity, `false` = aggregates by `entity_kind` | `false` |
+| `standalone` | Boolean | | single entity (uses `entity`) unless set to `false`, in which case the tile aggregates by `entity_kind` | `true` when `entity` is set |
 | `name` | String | | Display label |
 | `active_icon` | String | | `mdi:` or `sci:` icon when active/on |
 | `inactive_icon` | String | | `mdi:` or `sci:` icon when inactive/off |
-| `state_on` | List\<String\> | | State values considered active (e.g. `["on", "playing"]`) |
-| `state_error` | String | | State value rendered as error |
-| `link` | String | | Navigation target (Lovelace view name, e.g. `lights`) |
+| `state_on` | List\<String\> | | State values considered active (default: `on`; media players also count `playing` / `paused`) |
+| `link` | String | | Navigation target (Lovelace view name, e.g. `lights`, or an `http(s)` URL opened in a new tab). With neither `link` nor `tap_action`, a tile with an `entity` opens its more-info dialog |
 | `entities_to_exclude` | List\<String\> | | Entity IDs to ignore in kind aggregation |
 | `visibility` | List\<String\> | | Person entity IDs — tile only shown for these persons |
 | `tap_action` | Object | | Full LovelaceAction override (overrides `link`) |
-| `hold_action` | Object | | LovelaceAction on long press |
-| `double_tap_action` | Object | | LovelaceAction on double tap |
+

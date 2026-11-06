@@ -12,10 +12,12 @@
 
 ## Features
 
-- Current condition icon, temperature, humidity, wind
-- Optional alert banner (green / yellow / orange / red)
-- Hourly Chart.js temperature + precipitation + wind graph
-- Daily forecast row (tap to switch day)
+- Animated condition icon (day / night), current condition and temperature, clock and date
+- Today summary: cloud cover, precipitation, rain / frost / snow chances (read from extra sensors, see below)
+- Optional alert banner (yellow / orange / red) listing each active phenomenon
+- Hourly Chart.js graph with a dropdown to switch between temperature, precipitation and wind speed
+- Daily forecast row (tap a day to show its hourly data in the chart)
+- Animated weather icons are drawn inside the card; they do not appear in the HA icon picker (they cannot be drawn there) but existing configurations are unaffected
 
 ---
 
@@ -65,17 +67,23 @@ alert:
 |---|---|---|---|---|
 | `type` | String | ✅ | `custom:sci-fi-weather` | |
 | `weather_entity` | String | ✅ | HA weather entity ID | |
-| `header_message` | String | | Card header text | |
-| `weather_daily_forecast_limit` | Integer | | Number of forecast days (0–15) | `10` |
-| `chart_first_kind_to_render` | String | | First chart tab: `temperature`, `precipitation`, or `wind` | `temperature` |
+| `header_message` | String | | Card header text (hidden when empty) | |
+| `weather_daily_forecast_limit` | Integer | | Number of forecast days (1–15 in the editor) | `5` |
+| `chart_first_kind_to_render` | String | | Chart shown first: `temperature`, `precipitation`, or `wind` (`wind_speed` also accepted; unknown values fall back to `temperature`) | `temperature` |
 | `alert` | Object | | Alert banner configuration | |
+
+### Today summary sensors
+
+The five summary values come from sensors named after your weather entity: for `weather.home` the card reads `sensor.home_cloud_cover`, `sensor.home_daily_precipitation`, `sensor.home_rain_chance`, `sensor.home_freeze_chance` and `sensor.home_snow_chance`. A missing sensor shows `0`.
 
 ### `alert` options
 
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `entity_id` | String | ✅ | HA sensor entity that holds the alert state |
-| `state_green` | String | | State value that maps to green (no alert) |
+| `state_green` | String | | State value that maps to green (no alert; the banner is hidden) |
 | `state_yellow` | String | | State value that maps to yellow (low alert) |
 | `state_orange` | String | | State value that maps to orange (medium alert) |
 | `state_red` | String | | State value that maps to red (high alert) |
+
+The banner lists every attribute of the alert entity whose value equals the yellow / orange / red state (the attribute name is the phenomenon, e.g. `canicule`). Values are matched exactly, there are no defaults.

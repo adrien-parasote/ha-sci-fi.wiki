@@ -9,11 +9,13 @@
 
 ## Features
 
-- Battery level bar (green / yellow / red thresholds)
+- Battery level with colour thresholds (green from 60 %, orange from 20 %, red below)
 - Charging state with dynamic icons (plug state + charge state from HA entities)
-- Range, mileage, location, lock state
-- Multiple vehicles supported
-- AC control: Start / Stop air conditioning (Renault integration via HA services)
+- Range, fuel, mileage, location (tap the map button to open it in Google Maps / Apple Maps), lock state
+- Multiple vehicles supported — previous / next arrows in the header switch between them
+- AC control: temperature wheel (16–25 °C) with Start / Stop buttons (Renault integration via HA services). A toast confirms success or shows the error.
+- A panel whose sensor is not configured (lock, fuel, battery, charging) is simply not displayed
+- With an empty `vehicles` list the card shows "No vehicle configured"
 
 ---
 
@@ -47,7 +49,6 @@ vehicles:
 
 ```yaml
 type: custom:sci-fi-vehicles
-header_message: "Vehicles"
 vehicles:
   - id: my_vehicle
     name: My Car
@@ -70,15 +71,14 @@ vehicles:
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `type` | String | ✅ | `custom:sci-fi-vehicles` |
-| `header_message` | String | | Card header text |
 | `vehicles` | List\<Object\> | ✅ | List of vehicle definitions |
 
 ### Options — `vehicles[]`
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | String | ✅ | Unique vehicle identifier |
-| `name` | String | ✅ | Display name |
+| `id` | String | ✅ | Unique vehicle identifier, also sent as `vehicle` to the Renault `ac_start` / `ac_cancel` services |
+| `name` | String | ✅ | Display name (card header) |
 | `charging` | String | | `binary_sensor` — charging state |
 | `lock_status` | String | | `binary_sensor` — locked/unlocked |
 | `location` | String | | `device_tracker` entity |

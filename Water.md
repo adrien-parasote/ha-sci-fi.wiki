@@ -9,8 +9,9 @@
 - **Auto-Discovery**: Automatically discovers entities by floor/area or specified HA label (default: `water`).
 - **Water Heaters & Valves**: Unified ON/OFF controls for all water equipment.
 - **Sensor Grouping**: Sensors are grouped logically under their parent device.
-- **Execution Log**: Per-accordion history log with filter (All / Alerts).
+- **Execution Log**: Per-accordion history log (last 7 days) with filter (All / Alerts).
 - **Manual Sync**: Refresh button to re-fetch history without reloading the page.
+- **Offline Display**: If Home Assistant cannot be reached, the log keeps its last rows (dimmed orange) under an `[ OFFLINE · HH:MM ]` header showing when they were fetched. The card retries once after 5 seconds, then waits for the sync button. With nothing cached, the header reads `[ OFFLINE ]` and the log shows "History unavailable" instead of "No events recorded.". The cache lives in memory only: it is lost on page reload or floor change.
 
 ---
 
@@ -56,10 +57,10 @@ ignored_entities:
 | Name | Type | Required | Description | Default |
 |------|------|----------|-------------|---------|
 | `type` | String | ✅ | `custom:sci-fi-water-management` | |
-| `header_message` | String | | Custom title for the card. | |
+| `header_message` | String | | Custom title for the card. | `Water Management` |
 | `filter_label` | String | | HA label used to auto-discover entities. | `water` |
-| `first_floor_to_render` | String | | Floor ID to display by default. | First floor found |
-| `default_icon` | String | | Fallback icon for entities without an explicit icon. | `mdi:floor-plan` |
+| `first_floor_to_render` | String | | Floor to display by default (floor ID or floor name, case-insensitive). | First floor found |
+| `default_icon` | String | | Fallback icon for entities without an explicit icon. | `mdi:water` |
 | `ignored_entities` | List\<String\> | | List of `entity_id`s to exclude from rendering. | `[]` |
 
 ---

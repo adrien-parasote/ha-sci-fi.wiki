@@ -7,10 +7,12 @@
 ## Features
 
 - Global turn-on / turn-off button
-- Per-floor summary (light count, floor icon from HA areas)
+- Per-floor summary (floor power button and one dot per light, lit when the light is on; floor icon from HA)
 - Per-area: area name, area toggle, individual light buttons
-- Sun phase display (dawn / day / dusk / night) if `sun.sun` is available
+- Day / night icon in the header, based on `sun.sun` (day when above the horizon)
+- Tapping the header runs the card's `tap_action`, if configured
 - Exclude specific entities, or override name/icon per entity
+- A toast confirms each turn on / off
 
 ---
 
@@ -62,12 +64,12 @@ custom_entities:
 | Name | Type | Required | Description | Default |
 |---|---|---|---|---|
 | `type` | String | ✅ | `custom:sci-fi-lights` | |
-| `header_message` | String | | Card header text | |
+| `header_message` | String | | Card header text | `Lights` |
 | `ignored_entities` | List\<String\> | | Light entity IDs to hide | `[]` |
-| `first_floor_to_render` | String | | Floor ID to display by default | First floor found |
-| `first_area_to_render` | String | | Area ID to expand by default | First area found |
-| `default_icon_on` | String | | Fallback icon when a light is on | `mdi:lightbulb-on-outline` |
-| `default_icon_off` | String | | Fallback icon when a light is off | `mdi:lightbulb-outline` |
+| `first_floor_to_render` | String | | Floor ID or name to display by default (case-insensitive) | First floor with lights |
+| `first_area_to_render` | String | | Area ID to expand by default (must belong to the selected floor) | First area with lights |
+| `default_icon_on` | String | | Fallback icon when a light is on and has no icon of its own | `mdi:lightbulb-on-outline` |
+| `default_icon_off` | String | | Fallback icon when a light is off and has no icon of its own | `mdi:lightbulb-outline` |
 | `custom_entities` | Object | | Per-entity name/icon overrides | |
 
 ### Options — `custom_entities` (per entry)
@@ -77,5 +79,5 @@ Each key is a light entity ID. Values:
 | Name | Type | Description | Default |
 |---|---|---|---|
 | `name` | String | Custom display name | entity friendly name |
-| `icon_on` | String | `mdi:` icon when on | `mdi:lightbulb-on-outline` |
-| `icon_off` | String | `mdi:` icon when off | `mdi:lightbulb-outline` |
+| `icon_on` | String | Icon when on | the light's own HA icon, else `default_icon_on` |
+| `icon_off` | String | Icon when off | the light's own HA icon, else `default_icon_off` |

@@ -6,13 +6,15 @@
 
 ## Features
 
-- Battery + mop intensity bars
-- Fan speed dropdown selection in the header
+- Battery + mop intensity in the header (battery turns amber below 30 %, red below 20 %)
+- Fan speed dropdown in the header (shown when the vacuum reports a fan speed; lists the speeds it supports)
 - State animation (cleaning / docked / sleeping / returning)
 - Clean area and duration sensors
 - Live map image (if camera sensor provided)
 - Action bar: start, pause, stop, return to base
 - Room shortcuts (segment cleaning)
+- Several vacuums supported — previous / next arrows at the bottom switch between them
+- A toast confirms each command or shows the error
 
 ---
 
@@ -46,32 +48,31 @@ vacuums:
 
 ```yaml
 type: custom:sci-fi-vacuum
-header_message: "Dobby"
 vacuums:
   - entity: vacuum.my_vacuum
-  start: true
-  pause: true
-  stop: true
-  return_to_base: true
-  sensors:
-    current_clean_area: sensor.vacuum_clean_area
-    current_clean_duration: sensor.vacuum_clean_duration
-    battery: sensor.vacuum_battery
-    mop_intensite: sensor.vacuum_mop
-    map: image.vacuum_live_map
-  shortcuts:
-    service: custom_service.call_segment
-    command: command_params
-    description:
-      - name: Kitchen + Living room
-        icon: mdi:silverware-fork-knife
-        segments:
-          - 1
-          - 2
-      - name: Bedroom
-        icon: mdi:bed
-        segments:
-          - 3
+    start: true
+    pause: true
+    stop: true
+    return_to_base: true
+    sensors:
+      current_clean_area: sensor.vacuum_clean_area
+      current_clean_duration: sensor.vacuum_clean_duration
+      battery: sensor.vacuum_battery
+      mop_intensite: sensor.vacuum_mop
+      map: image.vacuum_live_map
+    shortcuts:
+      service: vacuum.send_command
+      command: app_segment_clean
+      description:
+        - name: Kitchen + Living room
+          icon: mdi:silverware-fork-knife
+          segments:
+            - 1
+            - 2
+        - name: Bedroom
+          icon: mdi:bed
+          segments:
+            - 3
 ```
 
 ### Options — root
@@ -79,7 +80,6 @@ vacuums:
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `type` | String | ✅ | `custom:sci-fi-vacuum` |
-| `header_message` | String | | Card header text |
 | `vacuums` | List\<Object\> | ✅ | List of vacuum configurations |
 
 ### Options — `vacuums`
@@ -91,7 +91,7 @@ vacuums:
 | `pause` | Boolean | | Show pause button | `true` |
 | `stop` | Boolean | | Show stop button | `true` |
 | `return_to_base` | Boolean | | Show return-to-base button | `true` |
-| `sensors` | Object | | Sensor entity map | |
+| `sensors` | Object | | Sensor entity map. Sensors that do not exist are simply hidden; without `map` the card shows "No map defined" | |
 | `shortcuts` | Object | | Room shortcut config | |
 
 ### `sensors` options
@@ -108,9 +108,11 @@ vacuums:
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `service` | String | ✅ | Service to call for segment cleaning |
-| `command` | String | ✅ | Command parameter for segment cleaning |
-| `description[]` | List | | Shortcut entries |
+| `service` | String | ✅ | Service to call, as `domain.service` (e.g. `vacuum.send_command`). Without it, shortcut buttons do nothing |
+| `command` | String | | Command sent with the segments (default `app_segment_clean`) |
+| `description[]` | List | | Shortcut entries (one button each) |
 | `description[].name` | String | | Shortcut display name |
-| `description[].icon` | String | | `mdi:` icon | `mdi:broom` |
+| `description[].icon` | String | | `mdi:` icon (default `mdi:broom`) |
 | `description[].segments` | List\<Number\> | | Room segment IDs |
+
+The call sent is `<service>` with `entity_id`, `command` and `params: [{ segments: [...] }]`.
