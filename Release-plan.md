@@ -17,10 +17,10 @@
   - [x] `1.3.2` — patch: card picker UI fix (root cause fix)
   - [x] `1.3.3` — patch: vacuum dropdown + release manager skill
   - [x] `1.3.4` — patch: ESLint 10 migration, dependabot bumps, and security fix
+- [x] `Systems Diagnostics` - `1.4` - stove diagnostics, wear stats and power wheels, offline water history, setup banners 🩺🔥
 
 ## 🛸 Next
 
-- [ ] `Systems Diagnostics` - `1.4` - stove diagnostics, wear stats and power wheels, offline water history, setup banners 🩺🔥
 - [ ] `Warp Core Stabilization` - `1.5` - adding reactor core energy flow card ⚡⚛️
 - [ ] `Life Support Calibration` - `1.6` - adding life support ventilation & air quality card 💨🌀
 - [ ] `Sub-Space Transmissions` - `1.7` - adding interstellar sound & tactical media player card 📡🎵
