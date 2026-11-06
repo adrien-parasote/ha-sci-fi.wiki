@@ -20,8 +20,9 @@
 
 ## 🛸 Next
 
-- [ ] `Warp Core Stabilization` - `1.4` - adding reactor core energy flow card ⚡⚛️
-- [ ] `Life Support Calibration` - `1.5` - adding life support ventilation & air quality card 💨🌀
-- [ ] `Sub-Space Transmissions` - `1.6` - adding interstellar sound & tactical media player card 📡🎵
-- [ ] `Crew Checking` - `1.7` - adding CCTV card 📸
-- [ ] `Ready To Explore` - `1.8` - adding basic rooms card 𓉩
+- [ ] `Systems Diagnostics` - `1.4` - stove diagnostics, wear stats and power wheels, offline water history, setup banners 🩺🔥
+- [ ] `Warp Core Stabilization` - `1.5` - adding reactor core energy flow card ⚡⚛️
+- [ ] `Life Support Calibration` - `1.6` - adding life support ventilation & air quality card 💨🌀
+- [ ] `Sub-Space Transmissions` - `1.7` - adding interstellar sound & tactical media player card 📡🎵
+- [ ] `Crew Checking` - `1.8` - adding CCTV card 📸
+- [ ] `Ready To Explore` - `1.9` - adding basic rooms card 𓉩
