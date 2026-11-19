@@ -118,5 +118,75 @@ When the level is not green, the weather tile border takes the alert colour and 
 | `link` | String | | Navigation target (Lovelace view name, e.g. `lights`, or an `http(s)` URL opened in a new tab). With neither `link` nor `tap_action`, a tile with an `entity` opens its more-info dialog |
 | `entities_to_exclude` | List\<String\> | | Entity IDs to ignore in kind aggregation |
 | `visibility` | List\<String\> | | Person entity IDs — tile only shown for these persons |
-| `tap_action` | Object | | Full LovelaceAction override (overrides `link`) |
+| `tap_action` | Object | | Full LovelaceAction override (overrides `link`). Runs at once, with no confirmation step |
+| `hold_action` | Object | | LovelaceAction fired by a 500 ms hold. Without it, a hold opens the more-info dialog of `entity`; `action: none` disables the hold |
+| `double_tap_action` | Object | | LovelaceAction fired by a second tap within 250 ms. ⚠ While it is set (and not `none`), every single tap waits 250 ms before it leaves |
+| `state_error` | String | | Entity state shown as an error (red tile + alert mark). The tile still acts normally in that state |
+| `states` | Map | | Per-state style of a `standalone` tile — see [Quick actions](#quick-actions) |
+| `subtitle` | String | | Second line under the name, when the current state carries no `label` |
+| `pending_timeout` | Number | | Seconds a toggle waits for the entity to change before showing the "No change" mark (default `30`, max `86400`) |
+
+---
+
+## Quick actions
+
+Standalone tiles can act as one-tap remote buttons (a gate, a light, an EV charger): a tap runs `tap_action` immediately, the tile shows that the command is in progress, and it tells you when nothing happened.
+
+### Example
+
+```yaml
+type: custom:sci-fi-hexa-tiles
+tiles:
+  - standalone: true
+    entity: cover.portail
+    name: Portail
+    tap_action: { action: toggle }
+    states:
+      "closed": { color: "var(--sf-accent-on)", icon: mdi:gate, label: Fermé }
+      "open":   { color: "var(--sf-error)", icon: mdi:gate-open, label: Ouvert }
+  - standalone: true
+    entity: light.zbmini_l_dressing_parent
+    name: Lumière
+    subtitle: Chambre parents
+    tap_action: { action: toggle }
+    states:
+      "on":  { color: "var(--sf-warning)", icon: mdi:lightbulb-on }
+      "off": { icon: mdi:lightbulb-outline }
+  - standalone: true
+    entity: switch.mureva_evlink
+    name: Charge
+    subtitle: Voiture
+    tap_action: { action: toggle }
+    states:
+      "on":  { color: "var(--sf-accent-on)", icon: mdi:ev-station, label: En charge }
+      "off": { icon: mdi:ev-plug-type2, label: Charge terminée }
+```
+
+> [!WARNING]
+> Quote the state keys. In YAML, a bare `on` / `off` is read as a boolean, not as the string `"on"` / `"off"` the entity reports, and the style would never apply.
+
+### Options — `tiles[].states.<state>`
+
+The key must be **strictly equal** to the entity state, case included (the editor shows the current state above the list to help you). Each entry is optional:
+
+| Name | Type | Description |
+|---|---|---|
+| `color` | String | Any CSS colour (`"#00ff9d"`, `red`, `"var(--sf-accent-on)"`) for the border, icon, name and second line |
+| `icon` | String | `mdi:` or `sci:` icon while this state is current (otherwise the usual `active_icon` / `inactive_icon`) |
+| `label` | String | Second line while this state is current (takes precedence over `subtitle`) |
+
+A state with no matching key renders as before. Aggregated tiles (`entity_kind`) ignore `states`.
+
+### Behaviour
+
+- **Second line** — in order: `Unavailable` when the entity is missing or `unavailable`, else the current state's `label`, else `subtitle`. Long text is cut with an ellipsis.
+- **Pending** — after a `toggle`, every tile of that entity blinks between its state colour and light blue (one round trip every two seconds) until the state changes. If it has not changed after `pending_timeout` seconds, the tile shows a yellow "No change" mark and a toast `<name> : No change`.
+- **No lock** — nothing is blocked while pending: each tap is sent (open the gate, stop it halfway, close it again), and each toggle restarts the wait.
+- **Moving** — an entity in `opening` / `closing` blinks the same way, with no timeout.
+- **Error** — a missing or `unavailable` entity, or one in `state_error`, turns the tile red with an alert mark. Missing or `unavailable`, a tap does nothing and shows the toast `<name> : Unavailable`; a hold on an `unavailable` entity still opens more-info.
+- **Reduced motion** — with the OS "reduce motion" setting, a pending tile shows a fixed light-blue dashed border instead of blinking.
+- Keyboard: `Enter` / `Space` act as a tap (never a double tap).
+
+> [!TIP]
+> In the UI editor, each tile has an **Actions** section: subtitle, pending timeout, tap / hold / double tap actions, and the per-state styles (**Add state**).
 
